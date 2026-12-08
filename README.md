@@ -1,6 +1,4 @@
-# anan-Format 3.1 Pro
-
-Kho lưu trữ phát hành chính thức cho bộ cài đặt và cập nhật của **anan-Format 3.1 Pro** (hỗ trợ chuẩn hóa văn bản Microsoft Word theo 8 hệ quy chuẩn Việt Nam).
+# anan-Format
 
 ## Tải xuống bản cài đặt mới nhất
 
