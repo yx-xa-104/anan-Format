@@ -1,0 +1,9 @@
+*.exe
+*.dll
+*.zip
+*.bin
+*.dat
+*.cs
+*.ps1
+*.log
+*.pdb

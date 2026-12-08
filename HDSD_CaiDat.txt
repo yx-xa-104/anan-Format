@@ -1,0 +1,56 @@
+﻿HƯỚNG DẪN CÀI ĐẶT VÀ SỬ DỤNG ANAN-FORMAT 3.1.0 PRO
+===================================================
+
+1. CÀI ĐẶT CHỈ VỚI MỘT TỆP DUY NHẤT
+------------------------------------
+- Tệp cài đặt: anan-Format-3.1.0-Setup.exe
+- Bạn không cần chạy bất kỳ tệp .bat, .ps1 hay .reg rời rạc nào.
+- Chạy anan-Format-3.1.0-Setup.exe, màn hình sẽ hiển thị Mã máy (HWID) và Khóa bản dựng (BuildKeyId).
+- Nhập Mật khẩu cài đặt do quản trị viên cung cấp hoặc Mã kích hoạt theo máy (dạng ANAN-XXXX-XXXX-XXXX), sau đó nhấn "Cài đặt anan-Format 3.1".
+- Trình cài đặt tự động giải mã gói chương trình vào thư mục dữ liệu người dùng (%AppData%\ananFormat), đăng ký Add-in cho cả Word 32-bit và 64-bit, tạo lối tắt Desktop và Start Menu (thư mục anan-Format 3.1).
+
+Tùy chọn dòng lệnh (nếu cần triển khai tự động):
+- Cài đặt im lặng:
+  anan-Format-3.1.0-Setup.exe /silent /password:<mat_khau_hoac_ma_kich_hoat>
+- Gỡ cài đặt:
+  anan-Format-3.1.0-Setup.exe /uninstall
+  (hoặc gỡ từ mục Apps & Features / Programs and Features trong Windows)
+
+
+2. TỰ ĐỘNG DỌN DẸP PHIÊN BẢN CŨ VÀ GIỮ DỮ LIỆU CÁ NHÂN
+------------------------------------------------------
+- Trước khi cài đặt bản 3.1.0, trình cài đặt tự động sao lưu các dữ liệu cá nhân hiện có gồm:
+  + Thư mục mẫu cá nhân (CustomTemplates)
+  + Cấu hình cá nhân (settings.json)
+  + Dữ liệu bản quyền (license.dat)
+- Sau khi sao lưu, trình cài đặt quét và gỡ bỏ các phiên bản anan-Format cũ:
+  + Các tệp .dotm / .dot cũ trong thư mục Word STARTUP
+  + Các tệp thực thi, thư viện và script cài đặt cũ trong %AppData%\ananFormat hoặc Program Files
+  + Các khóa Registry HKCU cũ và lối tắt Desktop / Start Menu cũ
+- Cuối cùng, dữ liệu cá nhân được khôi phục nguyên vẹn vào bản 3.1.0.
+  (Lưu ý: nếu trước đây có bản cài toàn máy trong HKLM cần quyền Administrator, trình cài đặt sẽ ghi rõ cảnh báo trong nhật ký).
+
+
+3. CẬP NHẬT TRỰC TIẾP TRONG MICROSOFT WORD
+------------------------------------------
+- Trong thanh menu anan-Format trên Microsoft Word có nút "Kiểm tra cập nhật".
+- Khi có phiên bản mới, bạn chỉ cần xác nhận để Word tự động chuyển sang trình cập nhật an toàn (ananFormat-Updater.exe), tải gói cập nhật, kiểm tra chữ ký toàn vẹn SHA-256, thay thế tệp và mở lại Word.
+
+
+4. HAI CÔNG CỤ ĐI KÈM TRONG BỘ CÀI ĐẶT
+---------------------------------------
+Sau khi cài đặt, hai công cụ hỗ trợ nằm tại %AppData%\ananFormat và trong Start Menu -> anan-Format 3.1:
+
+a) ananFormat-Updater.exe (Cập nhật anan-Format)
+   - Kiểm tra phiên bản mới từ địa chỉ cập nhật (online) hoặc cài đặt từ tệp gói cập nhật (.zip) có sẵn (offline).
+   - Tự kiểm tra mã băm SHA-256, sao lưu phiên bản đang dùng trước khi ghi đè và hỗ trợ hoàn tác nếu quá trình cập nhật gặp sự cố.
+
+b) ananFormat-Repair.exe (Sửa lỗi mất thanh menu Word)
+   - Dùng khi Microsoft Word không hiện tab anan-Format (do Word vô hiệu hóa Add-in sau sự cố treo hoặc thiếu khóa Registry).
+   - Tự động kiểm tra và phục hồi 6 hạng mục:
+     1. Tệp thực thi lõi và gỡ chặn Internet (Zone.Identifier)
+     2. Đăng ký COM HKCU cho cả 2 nhánh 32-bit và 64-bit
+     3. Đặt lại LoadBehavior = 3 để tự động nạp khi mở Word
+     4. Xóa khỏi danh sách chặn DisabledItems / CrashingAddinList và bật bảo vệ DoNotDisableAddinList
+     5. Bổ sung vùng tin cậy Trust Center và dọn template .dotm xung đột trong STARTUP
+     6. Kiểm tra môi trường .NET và quyền ghi thư mục cấu hình
